@@ -1,0 +1,148 @@
+// Skill Matrix Partners admin theme. Payload's own styles live in a CSS layer, so these win.
+// The same file is used by the outreach app (../outreach); copy changes across to keep both admins identical.
+$navy: #13285a;
+$navy-2: #0c1b3f;
+$gold: #c2994a;
+
+:root {
+  --smp-navy: #{$navy};
+  --smp-gold: #{$gold};
+  --smp-card: var(--theme-elevation-0);
+  --smp-line: var(--theme-elevation-100);
+}
+
+// Primary buttons in brand colours
+.btn--style-primary {
+  background: $navy !important;
+  color: #fff !important;
+  &:hover, &:focus-visible { background: $gold !important; color: $navy-2 !important; }
+}
+
+// Sidebar
+.nav {
+  background: linear-gradient(180deg, $navy, $navy-2);
+  color: #dfe4ef;
+  a, button, .nav-group__label, .nav-group__toggle { color: #dfe4ef !important; }
+  .nav-group__label, .nav-group__toggle { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; opacity: .7; }
+  a:hover, a.active, a[aria-current] { color: $gold !important; }
+  svg { color: #dfe4ef; stroke: currentColor; }
+}
+
+// Login screen
+.template-minimal {
+  background: radial-gradient(120% 80% at 50% -20%, rgba($gold, .25), transparent 60%), linear-gradient(180deg, #e9eef8, #fff);
+  html[data-theme='dark'] & { background: radial-gradient(120% 80% at 50% -20%, rgba($gold, .2), transparent 60%), $navy-2; }
+}
+.smp-logo {
+  display: flex; align-items: center; gap: 14px;
+  img { border-radius: 14px; box-shadow: 0 8px 24px rgba($navy, .3); }
+  strong { display: block; font: 700 22px/1.1 Georgia, serif; color: var(--theme-text); }
+  span { color: $gold; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+}
+
+// Default collection cards on the dashboard
+.dashboard .card {
+  border-radius: 14px;
+  border: 1px solid var(--smp-line);
+  border-left: 4px solid $gold;
+  background: var(--smp-card);
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+  &:hover { transform: translateY(-2px); border-color: $gold; box-shadow: 0 10px 24px rgba($navy, .12); }
+}
+.dashboard__label { color: $gold; text-transform: uppercase; letter-spacing: .12em; font-size: 12px !important; }
+
+// Custom dashboard (components/admin/Dashboard.tsx)
+.smp-dash { margin-bottom: 24px; }
+.smp-hero {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 32px; border-radius: 18px; color: #dfe4ef; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, $navy, $navy-2);
+  &::after { content: ''; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; border: 2px solid rgba($gold, .45); pointer-events: none; }
+  h1 { color: #fff; margin: 4px 0 6px; font-family: Georgia, serif; }
+  p { margin: 0; }
+}
+.smp-eyebrow { color: $gold !important; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 600; }
+.smp-actions {
+  display: flex; flex-wrap: wrap; gap: 10px; max-width: 520px; position: relative; z-index: 1;
+  a {
+    padding: 9px 14px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 13px;
+    background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .2);
+    &:hover { background: $gold; color: $navy-2; border-color: $gold; }
+  }
+}
+.smp-stats {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin: 18px 0;
+}
+.smp-stat {
+  display: grid; gap: 2px; padding: 18px; border-radius: 14px; text-decoration: none; color: var(--theme-text);
+  background: var(--smp-card); border: 1px solid var(--smp-line); transition: transform .15s, border-color .15s;
+  &:hover { transform: translateY(-2px); border-color: $gold; }
+  strong { font: 700 30px/1.1 Georgia, serif; color: var(--theme-text); }
+  span:last-child { font-size: 13px; color: var(--theme-elevation-500); }
+  &__icon { font-size: 20px; }
+  &--gold { background: linear-gradient(135deg, #f7ecd6, #fff); border-color: $gold;
+    html[data-theme='dark'] & { background: linear-gradient(135deg, rgba($gold, .25), var(--smp-card)); } }
+}
+.smp-panel {
+  background: var(--smp-card); border: 1px solid var(--smp-line); border-radius: 14px; padding: 20px 22px;
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  h2 { margin: 0; font-size: 18px; }
+  header a { color: $gold; text-decoration: none; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--theme-elevation-500); padding: 10px 8px; border-bottom: 1px solid var(--smp-line); }
+  td { padding: 12px 8px; border-bottom: 1px solid var(--smp-line); vertical-align: top; }
+  td a { font-weight: 600; color: var(--theme-text); }
+  td small { display: block; color: var(--theme-elevation-500); }
+  tr:last-child td { border-bottom: 0; }
+}
+.smp-empty { color: var(--theme-elevation-500); margin: 8px 0 0; }
+.smp-pill {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; text-transform: capitalize;
+  background: var(--theme-elevation-100);
+  &--new { background: #f7ecd6; color: #7a5a17; }
+  &--contacted { background: #e3ecfb; color: #1d4690; }
+  &--converted { background: #e3f5ea; color: #1d6b3c; }
+}
+
+// Suggested matches panels (components/admin/Suggestions.tsx)
+.smp-suggest { margin: 8px 0 24px; overflow-x: auto; td .smp-pill { margin: 0 4px 4px 0; white-space: nowrap; } .smp-map, td:last-child { white-space: nowrap; } }
+.smp-muted { color: var(--theme-elevation-500); font-size: 13px; }
+.smp-map {
+  background: $navy; color: #fff; border: 0; border-radius: 999px; padding: 6px 14px; font-weight: 600; cursor: pointer;
+  &:hover { background: $gold; color: $navy-2; }
+  &:disabled { opacity: .6; cursor: wait; }
+}
+.smp-error { display: block; color: var(--theme-error-500); margin-top: 4px; }
+.smp-pill--approved, .smp-pill--active { background: #e3f5ea; color: #1d6b3c; }
+.smp-pill--rejected, .smp-pill--closed { background: #fdecec; color: #8a1c1c; }
+
+// Outreach engine screens (components/admin/outreach)
+.smp-outreach { margin: 0 0 24px; display: grid; gap: 14px;
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h3 { margin: 0 0 6px; font-size: 15px; }
+}
+.smp-outreach__stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;
+  > a, > div { display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid var(--smp-line); border-radius: 12px; text-decoration: none; color: inherit; }
+  > a:hover { border-color: var(--smp-gold); }
+  strong { font: 700 22px/1.1 Georgia, serif; }
+  span { font-size: 12px; color: var(--theme-elevation-500); }
+}
+.smp-outreach__actions { display: grid; gap: 18px; section { padding-top: 14px; border-top: 1px solid var(--smp-line); } }
+.smp-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.smp-form { display: grid; gap: 10px; margin-top: 8px;
+  label { display: grid; gap: 4px; font-size: 13px; }
+  input, select, textarea { padding: 8px 10px; border: 1px solid var(--smp-line); border-radius: 8px; background: var(--theme-input-bg, var(--theme-elevation-0)); color: inherit; font: inherit; }
+  textarea { font-family: ui-monospace, monospace; }
+}
+.smp-select { width: 100%; padding: 8px 10px; border: 1px solid var(--smp-line); border-radius: 8px; background: var(--theme-elevation-0); color: inherit; }
+.smp-mapping { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+.smp-preview { overflow-x: auto; table { font-size: 12px; } td, th { white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; } }
+.smp-tabs { display: flex; gap: 6px; margin-bottom: 4px;
+  button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--smp-line); background: none; color: inherit; cursor: pointer; }
+  .is-active { background: var(--smp-navy); color: #fff; border-color: var(--smp-navy); }
+}
+a.smp-map { display: inline-block; text-decoration: none; }
+.smp-map--danger { background: #8a1c1c !important; }
+.smp-pill--sent, .smp-pill--completed, .smp-pill--replied, .smp-pill--needs_review { background: #e3f5ea; color: #1d6b3c; }
+.smp-pill--failed, .smp-pill--partial_failure, .smp-pill--bounced { background: #fdecec; color: #8a1c1c; }
+.smp-pill--sending, .smp-pill--researching, .smp-pill--scheduled, .smp-pill--discovering, .smp-pill--enriching, .smp-pill--planning { background: #fff4dc; color: #7a5410; }
