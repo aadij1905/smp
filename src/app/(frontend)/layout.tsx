@@ -46,7 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="wrap footer-grid">
             <div>
               <div className="footer-brand">
-                <img src="/logo-full-white.svg" alt="Skill Matrix Partners" width={243} height={56} />
+                <img src="/logo-full-white.svg" alt="Skill Matrix Partners: Smart Compliance, Smarter Business" width={243} height={84} />
               </div>
               <p>Your Compliance Partner. Your Business Support Network.</p>
               <p className="footer-about">
