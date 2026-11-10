@@ -11,19 +11,12 @@ Each database is a SQLite file on the server's disk, next to its app. Uploaded f
 
 Replace `yourdomain.com` everywhere below with the real domain.
 
-## 1. Push both apps to GitHub (on your Mac)
+## 1. Code on GitHub
 
-Two private repositories, each folder as its own repository root (the website's `.github/workflows` must be at its root).
+- Website: https://github.com/aadij1905/smp
+- Outreach: https://github.com/aadij1905/smpoutreach
 
-```bash
-cd ~/Downloads/amitoz/web
-git add -A && git commit -m "Website" && gh repo create skillmatrix-web --private --source=. --push
-
-cd ~/Downloads/amitoz/outreach
-git add -A && git commit -m "Outreach engine" && gh repo create skillmatrix-outreach --private --source=. --push
-```
-
-`.gitignore` keeps `.env`, `*.db`, `media/` and `downloads/` out of git. `seed/` (images the seed script uploads) is committed.
+`.gitignore` keeps `.env`, `*.db`, `media/` and `downloads/` out of git. `seed/` (images the seed script uploads) is committed. To ship a change: commit and `git push` in that folder, then step 11 on the server.
 
 ## 2. Create the server
 
@@ -53,9 +46,9 @@ adduser --disabled-password --gecos "" app
 
 ```bash
 su - app
-gh auth login            # or add a deploy key; any way that lets git clone the private repos
-git clone https://github.com/YOU/skillmatrix-web.git web
-git clone https://github.com/YOU/skillmatrix-outreach.git outreach
+# public repos clone without login; if you make them private, run `gh auth login` first
+git clone https://github.com/aadij1905/smp.git web
+git clone https://github.com/aadij1905/smpoutreach.git outreach
 ```
 
 ## 5. Website: `.env`, database, build, start
@@ -161,7 +154,7 @@ Open both and create the first user on each. Until you do, whoever opens the pag
 
 **Mailboxes (outreach):** add them under Outreach profile & settings → Mailboxes, put each password in `~/outreach/.env` under the env var name you chose, then `pm2 restart outreach`. Send cold email from a lookalike domain with SPF, DKIM and DMARC, never from the main domain.
 
-**Daily regulatory updates (website):** GitHub → skillmatrix-web → Settings → Secrets and variables → Actions → add `SITE_URL` = `https://yourdomain.com` and `CRON_SECRET` = the website's value. Test with Actions → Regulatory updates → Run workflow.
+**Daily regulatory updates (website):** GitHub → aadij1905/smp → Settings → Secrets and variables → Actions → add `SITE_URL` = `https://yourdomain.com` and `CRON_SECRET` = the website's value. Test with Actions → Regulatory updates → Run workflow.
 
 **Email DNS (website):** SPF, DKIM, DMARC for the sending mailbox (README → Sending OTPs and enquiry emails through Gmail). Without them OTPs land in spam.
 
