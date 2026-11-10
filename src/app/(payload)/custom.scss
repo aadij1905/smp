@@ -1,8 +1,8 @@
 // Skill Matrix Partners admin theme. Payload's own styles live in a CSS layer, so these win.
 // The same file is used by the outreach app (../outreach); copy changes across to keep both admins identical.
-$navy: #13285a;
-$navy-2: #0c1b3f;
-$gold: #c2994a;
+$navy: #002755;
+$navy-2: #001a3a;
+$gold: #00c8bd;
 
 :root {
   --smp-navy: #{$navy};
@@ -30,7 +30,7 @@ $gold: #c2994a;
 
 // Login screen
 .template-minimal {
-  background: radial-gradient(120% 80% at 50% -20%, rgba($gold, .25), transparent 60%), linear-gradient(180deg, #e9eef8, #fff);
+  background: radial-gradient(120% 80% at 50% -20%, rgba($gold, .25), transparent 60%), linear-gradient(180deg, #e6f2f4, #fff);
   html[data-theme='dark'] & { background: radial-gradient(120% 80% at 50% -20%, rgba($gold, .2), transparent 60%), $navy-2; }
 }
 .smp-logo {
@@ -80,7 +80,7 @@ $gold: #c2994a;
   strong { font: 700 30px/1.1 Georgia, serif; color: var(--theme-text); }
   span:last-child { font-size: 13px; color: var(--theme-elevation-500); }
   &__icon { font-size: 20px; }
-  &--gold { background: linear-gradient(135deg, #f7ecd6, #fff); border-color: $gold;
+  &--gold { background: linear-gradient(135deg, #e3f8f6, #fff); border-color: $gold;
     html[data-theme='dark'] & { background: linear-gradient(135deg, rgba($gold, .25), var(--smp-card)); } }
 }
 .smp-panel {
@@ -99,7 +99,7 @@ $gold: #c2994a;
 .smp-pill {
   display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; text-transform: capitalize;
   background: var(--theme-elevation-100);
-  &--new { background: #f7ecd6; color: #7a5a17; }
+  &--new { background: #e3f8f6; color: #083f4c; }
   &--contacted { background: #e3ecfb; color: #1d4690; }
   &--converted { background: #e3f5ea; color: #1d6b3c; }
 }

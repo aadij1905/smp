@@ -1,14 +1,15 @@
 import React from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { Inter, Poppins } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import { getSettings, SERVICE_AREAS, SITE_URL } from '@/lib/data'
 import { Nav } from '@/components/Nav'
 import { FOOTER_NAV } from '@/lib/nav'
 import './styles.css'
 
-const sans = Inter({ subsets: ['latin'], variable: '--font-sans' })
-const head = Poppins({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-head' })
+// Brand font is Alfabet (Adobe Fonts). Set NEXT_PUBLIC_TYPEKIT_ID to your Adobe Fonts web project ID to load it; Inter is the fallback.
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const typekit = process.env.NEXT_PUBLIC_TYPEKIT_ID
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -26,14 +27,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const social = Object.entries(s.social ?? {}).filter(([k, v]) => k !== 'id' && v) as [string, string][]
 
   return (
-    <html lang="en" className={`${sans.variable} ${head.variable}`}>
+    <html lang="en" className={inter.variable}>
+      {typekit && <head><link rel="stylesheet" href={`https://use.typekit.net/${typekit}.css`} /></head>}
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <header className="header">
           <div className="wrap header-in">
             <Link href="/" className="brand" aria-label="Skill Matrix Partners home">
-              <img src="/logo.svg" alt="" width={48} height={48} />
-              <span>Skill Matrix Partners<small>Compliance · Legal · HR · Payroll</small></span>
+              <img src="/logo-full.svg" alt="" width={228} height={52} />
             </Link>
             <Nav />
           </div>
@@ -45,8 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="wrap footer-grid">
             <div>
               <div className="footer-brand">
-                <img src="/logo.svg" alt="" width={44} height={44} />
-                <p className="footer-name">Skill Matrix Partners</p>
+                <img src="/logo-full-white.svg" alt="Skill Matrix Partners" width={243} height={56} />
               </div>
               <p>Your Compliance Partner. Your Business Support Network.</p>
               <p className="footer-about">
