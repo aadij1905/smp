@@ -118,9 +118,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     settings: Setting;
+    homepage: Homepage;
   };
   globalsSelect: {
     settings: SettingsSelect<false> | SettingsSelect<true>;
+    homepage: HomepageSelect<false> | HomepageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -201,6 +203,8 @@ export interface Service {
 export interface Media {
   id: number;
   alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -394,6 +398,8 @@ export interface Download {
   visibility: 'public' | 'otp';
   published?: boolean | null;
   order?: number | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -426,15 +432,15 @@ export interface RegulatoryUpdate {
   date?: string | null;
   status: 'relevant' | 'not-relevant' | 'baseline';
   /**
-   * The AI's reason for the relevance decision
+   * Why it was hidden, if the title looked internal
    */
   reason?: string | null;
   /**
-   * AI-written draft article
+   * Optional: an Insight explaining this circular
    */
   insight?: (number | null) | Insight;
   /**
-   * Why no draft was written, if it failed
+   * Left from the earlier AI job; no longer written
    */
   error?: string | null;
   updatedAt: string;
@@ -799,6 +805,8 @@ export interface DownloadsSelect<T extends boolean = true> {
   visibility?: T;
   published?: T;
   order?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -891,6 +899,8 @@ export interface VerificationsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1008,6 +1018,24 @@ export interface Setting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: number;
+  /**
+   * Shown behind the homepage headline, changing every few seconds. Drag to reorder. Leave empty to use the built-in photos.
+   */
+  heroImages?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings_select".
  */
 export interface SettingsSelect<T extends boolean = true> {
@@ -1032,6 +1060,21 @@ export interface SettingsSelect<T extends boolean = true> {
         x?: T;
       };
   whatsapp?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  heroImages?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

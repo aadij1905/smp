@@ -1,5 +1,6 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -17,6 +18,7 @@ import { Verifications } from './collections/Verifications'
 import { RegulatoryUpdates } from './collections/RegulatoryUpdates'
 import { LibraryEntries } from './collections/LibraryEntries'
 import { Settings } from './globals/Settings'
+import { Homepage } from './globals/Homepage'
 import { cronUpdates } from './lib/regulatory/endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -36,20 +38,21 @@ export default buildConfig({
     },
   },
   collections: [Services, Team, Testimonials, Insights, LibraryEntries, RegulatoryUpdates, Downloads, Enquiries, Vendors, Engagements, Verifications, Media, Users],
-  globals: [Settings],
+  globals: [Settings, Homepage],
   endpoints: [cronUpdates],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
+  // Local dev: DATABASE_URL=file:./amitoz.db. Production (Vercel): a Turso libsql:// URL plus DATABASE_AUTH_TOKEN.
   db: sqliteAdapter({
     client: {
       url: process.env.DATABASE_URL || '',
+      authToken: process.env.DATABASE_AUTH_TOKEN,
     },
-    // WAL lets reads run during a write; busyTimeout waits for a lock instead of failing a form submit instantly.
-    wal: true,
-    busyTimeout: 5000,
+    // WAL and busyTimeout only apply to a local file; Turso manages its own locking.
+    ...(process.env.DATABASE_URL?.startsWith('file:') && { wal: true, busyTimeout: 5000 }),
   }),
   // Without SMTP_HOST, Payload logs emails (incl. OTPs) to the console — fine for dev.
   email: process.env.SMTP_HOST
@@ -65,5 +68,16 @@ export default buildConfig({
       })
     : undefined,
   sharp,
-  plugins: [],
+  plugins: [
+    // Files go to Vercel Blob when BLOB_READ_WRITE_TOKEN is set (Vercel sets it); without it they stay in media/ and downloads/.
+    // Files are still served through /api/<collection>/file/..., so the OTP check on Downloads keeps working.
+    // The random suffix keeps the raw Blob URL unguessable; clientUploads lets the browser upload past Vercel's 4.5 MB request limit.
+    vercelBlobStorage({
+      collections: { media: true, downloads: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      addRandomSuffix: true,
+      clientUploads: true,
+      alwaysInsertFields: true, // same schema with or without the token, so one set of migrations works locally and on Vercel
+    }),
+  ],
 })

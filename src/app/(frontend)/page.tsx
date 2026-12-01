@@ -3,6 +3,7 @@ import { PRESENCE, mediaUrl, payload } from '@/lib/data'
 import { Icon, type IconName } from '@/components/Icon'
 import { IndiaMap } from '@/components/IndiaMap'
 import { ServiceCarousel } from '@/components/ServiceCarousel'
+import { HeroSlides } from '@/components/HeroSlides'
 
 export const revalidate = 60
 
@@ -34,16 +35,22 @@ const SOLUTIONS = [
   'A single point of coordination through our network across India',
 ]
 
+const DEFAULT_HERO = ['/images/hero.jpg', '/images/industrial.jpg', '/images/meeting.jpg', '/images/handshake.jpg']
+
 export default async function Home() {
   const p = await payload()
-  const [insights, updates] = await Promise.all([
+  const [insights, updates, home] = await Promise.all([
     p.find({ collection: 'insights', where: { _status: { equals: 'published' } }, limit: 3, depth: 1 }).then((r) => r.docs),
     p.find({ collection: 'regulatory-updates', where: { status: { equals: 'relevant' } }, sort: '-date', limit: 4 }).then((r) => r.docs),
+    p.findGlobal({ slug: 'homepage', depth: 1 }),
   ])
+  const heroImages = (home.heroImages ?? []).map((h) => mediaUrl(h.image)).filter((u): u is string => Boolean(u))
+  if (!heroImages.length) heroImages.push(...DEFAULT_HERO)
 
   return (
     <>
       <section className="hero">
+        <HeroSlides images={heroImages} />
         <div className="wrap">
           <h1>Simplifying Compliance. <em>Strengthening Businesses.</em> Connecting India.</h1>
           <p className="lead">

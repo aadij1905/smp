@@ -12,7 +12,7 @@ const authorised = (header: string | null) => {
   return a.length === b.length && timingSafeEqual(a, b)
 }
 
-// POST /api/cron/updates with "Authorization: Bearer <CRON_SECRET>". Called daily by .github/workflows/regulatory-updates.yml.
+// POST /api/cron/updates with "Authorization: Bearer <CRON_SECRET>". Called on the 1st and 16th of each month by .github/workflows/regulatory-updates.yml.
 export const cronUpdates: Endpoint = {
   path: '/cron/updates',
   method: 'post',

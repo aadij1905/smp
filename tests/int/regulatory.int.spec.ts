@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseEpfo, parseEsic } from '@/lib/regulatory/sources'
+import { internalMatch, parseEpfo, parseEsic } from '@/lib/regulatory/sources'
 
 describe('regulatory source parsers', () => {
   it('reads ESIC table rows', () => {
@@ -17,5 +17,18 @@ describe('regulatory source parsers', () => {
       { source: 'epfo', title: 'EDLI applications - Regarding No. 1189 dated 3/11/2025', url: 'https://cdn.epfindia.gov.in/a.pdf', date: '2025-11-03' },
       { source: 'epfo', title: 'Holidays for 2026', url: 'https://www.epfo.gov.in/b.pdf', date: undefined },
     ])
+  })
+})
+
+describe('internal circular filter', () => {
+  it('hides department-internal titles and keeps employer ones', () => {
+    expect(internalMatch('Transfer and posting of Assistant Directors')).toBe('Transfer')
+    expect(internalMatch('Holidays for 2026')).toBe('Holidays')
+    expect(internalMatch('Tender for housekeeping at ESIC Hospital, Okhla')).toBe('Tender')
+    expect(internalMatch('कार्यालय आदेश संख्या 19 /2026')).toBe('कार्यालय आदेश')
+    expect(internalMatch('Timely Deposite of NPS contribution and sent report')).toBe('NPS')
+    expect(internalMatch('Relaxation for J & K - extension')).toBeUndefined()
+    expect(internalMatch('EDLI applications - Regarding No. 1189 dated 3/11/2025')).toBeUndefined()
+    expect(internalMatch('Extension of due date for filing ECR for October 2026')).toBeUndefined()
   })
 })

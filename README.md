@@ -46,37 +46,28 @@ Each form submission is saved in **Enquiries**, emailed to the enquiry recipient
 Matching logic: `src/lib/matching.ts`, with tests in `tests/int/matching.int.spec.ts`.
 The Phase 2 aggregator plan is in [docs/PHASE-2-AGGREGATOR.md](docs/PHASE-2-AGGREGATOR.md).
 
-## Regulatory updates and AI drafts
+## Regulatory updates
 
 `npm run updates` does this once per run:
 
 1. Reads the circular lists on [esic.gov.in/circulars](https://esic.gov.in/circulars) and [epfo.gov.in/circulars](https://www.epfo.gov.in/circulars/). labour.gov.in and pib.gov.in block automated access, so they are not read.
-2. Skips circulars it has already seen. On a source's first run it only looks at circulars from the last 14 days and marks the older ones as seen.
-3. Asks Claude which of the new circulars matter to employers. Internal office orders, recruitment and similar items are saved as "Not relevant" and stay off the site.
-4. For each relevant circular, sends the PDF to Claude, which writes a short explainer (what changed, who it affects, what to do, key dates). It is saved as a **draft** Insight, and an email with links goes to the enquiry recipient.
-5. Relevant circulars appear under "Latest circulars from official sources" on `/insights`, linked to the official PDF. Once you publish a draft, a "Read our explainer" link appears next to it.
+2. Skips circulars it has already seen. On a source's first run it shows only circulars from the last 30 days and marks the older ones as seen.
+3. Saves each new circular with its date and a link to the official PDF. Titles that look internal to the department (transfers, promotions, recruitment, tenders, holidays, hospital administration) are saved as "Not relevant" and stay off the site. The word list is `INTERNAL` in `src/lib/regulatory/sources.ts`.
+4. Relevant circulars appear on `/regulatory-updates`, linked to the official PDF. In the admin (Website → Regulatory updates) you can flip any row between Relevant and Not relevant, or link it to an Insight you wrote, which adds a "Read our explainer" link.
 
-Nothing is ever published automatically. Check every draft against the circular before you publish it.
+No AI and no API key are involved, and a run takes seconds.
 
-Setup: set `ANTHROPIC_API_KEY` in `.env` (create one at https://platform.claude.com). Each run checks at most 30 circulars, so cost stays small; most days only a few are new.
+### Running it every 15 days with GitHub Actions
 
-### Running it daily with GitHub Actions
+`.github/workflows/regulatory-updates.yml` runs on the 1st and 16th of each month at 07:00 IST. It calls `POST /api/cron/updates` on the live site, which runs the same job there (in Vercel's Mumbai region, since government sites may refuse GitHub's US servers). The workflow fails (and GitHub emails you) if the job fails.
 
-`.github/workflows/regulatory-updates.yml` runs every day at 07:00 IST. It calls `POST /api/cron/updates` on the live site, which runs the same job on the server, so the site's own database is updated. The workflow fails (and GitHub emails you) if the job fails.
-
-1. On the server, set `CRON_SECRET` to a long random string (`openssl rand -hex 32`) and `ANTHROPIC_API_KEY`.
-2. In GitHub, go to **Settings → Secrets and variables → Actions** and add two repository secrets: `SITE_URL` (for example `https://skillmatrixpartners.com`, no trailing slash) and `CRON_SECRET` (the same value as on the server).
+1. In Vercel, set `CRON_SECRET` to a long random string (`openssl rand -hex 32`).
+2. In GitHub, go to **Settings → Secrets and variables → Actions** and add two repository secrets: `SITE_URL` (for example `https://skillmatrixpartners.com`, no trailing slash) and `CRON_SECRET` (the same value as in Vercel).
 3. To test it, open **Actions → Regulatory updates → Run workflow**.
 
 Without the right secret the endpoint answers 404. GitHub can start scheduled runs a few minutes late, and in a public repository it pauses schedules after 60 days without commits (re-enable with one click). The `.github` folder must sit at the root of the repository, so push the `web` folder as the repository root, or move `.github` up if the repository root is the folder above.
 
-Without GitHub, a server cron entry does the same job:
-
-```bash
-0 7 * * * cd /path/to/web && npm run updates >> updates.log 2>&1
-```
-
-If the API call fails, nothing from that run is saved and the same circulars are retried next time. If a source changes its page layout, the log says "no circulars found"; the parsers are in `src/lib/regulatory/sources.ts`. A run can take several minutes, so host the site somewhere without a short request timeout (a VPS, Railway or Render); Vercel's function time limits are likely too short.
+If a source changes its page layout, the run fails with "no circulars found"; the parsers are in `src/lib/regulatory/sources.ts`.
 
 ## Cold outreach
 
@@ -111,7 +102,7 @@ From there you can automate outreach with Apps Script triggers, Zapier/Make, or 
 
 ## Deploying
 
-Step-by-step server setup for this site and the outreach app: [DEPLOY.md](DEPLOY.md).
+Step-by-step Vercel setup for this site: [DEPLOY.md](DEPLOY.md).
 
 In development, Payload syncs the database schema automatically. If a change would drop data, it waits for a yes/no answer in the terminal, and the dev server appears to hang until you answer. Production uses migrations: after a schema change run `npm run payload migrate:create` and commit the files; the deploy runs `npm run payload migrate`.
 

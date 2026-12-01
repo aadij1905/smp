@@ -45,8 +45,8 @@ export const RegulatoryUpdates: CollectionConfig = {
       ],
       admin: { position: 'sidebar' },
     },
-    { name: 'reason', type: 'textarea', admin: { readOnly: true, description: "The AI's reason for the relevance decision" } },
-    { name: 'insight', type: 'relationship', relationTo: 'insights', admin: { position: 'sidebar', description: 'AI-written draft article' } },
-    { name: 'error', type: 'text', admin: { readOnly: true, description: 'Why no draft was written, if it failed' } },
+    { name: 'reason', type: 'textarea', admin: { readOnly: true, description: "Why it was hidden, if the title looked internal" } },
+    { name: 'insight', type: 'relationship', relationTo: 'insights', admin: { position: 'sidebar', description: 'Optional: an Insight explaining this circular' } },
+    { name: 'error', type: 'text', admin: { readOnly: true, description: 'Left from the earlier AI job; no longer written' } },
   ],
 }

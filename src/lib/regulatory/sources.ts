@@ -12,14 +12,13 @@ export const fetchText = async (url: string) => {
   return res.text()
 }
 
-export const fetchPdf = async (url: string, maxBytes = 20 * 1024 * 1024) => {
-  const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(60_000) })
-  if (!res.ok) throw new Error(`PDF returned ${res.status}`)
-  if (!(res.headers.get('content-type') ?? '').includes('pdf')) throw new Error('Link is not a PDF')
-  const buf = Buffer.from(await res.arrayBuffer())
-  if (buf.length > maxBytes) throw new Error('PDF is larger than 20 MB')
-  return buf
-}
+// Titles of circulars that only concern the department itself (staff, hospitals, tenders, holidays). Everything else is shown.
+// ponytail: keyword match on the title; a circular with an unusual title can slip either way, so admins can flip its status.
+const INTERNAL =
+  /\b(transfers?|postings?|promotions?|recruitment|appointments?|deputation|vacanc(y|ies)|seniority|pay fixation|apar|disciplinary|tenders?|holidays?|ltc|leave travel|hospitals?|medical college|dispensar(y|ies)|empanelment|office orders?|manpower|service records?|cghs|nps)\b|कार्यालय आदेश/i
+
+/** The matched word if the title looks internal to the department, otherwise undefined. */
+export const internalMatch = (title: string) => title.match(INTERNAL)?.[0]
 
 const ENTITIES: Record<string, string> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' }
 export const cleanText = (html: string) =>

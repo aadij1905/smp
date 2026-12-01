@@ -29,7 +29,7 @@ export default async function RegulatoryUpdates() {
           {updates.length === 0 ? (
             <div className="empty">
               <h3>No updates to show yet</h3>
-              <p>New circulars are checked every day. In the meantime, read our <Link href="/insights">articles and insights</Link>.</p>
+              <p>New circulars are checked every 15 days. In the meantime, read our <Link href="/insights">articles and insights</Link>.</p>
             </div>
           ) : (
             <div className="cards cards-3">

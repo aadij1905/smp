@@ -16,7 +16,13 @@ export const Downloads: CollectionConfig = {
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => Boolean(req.user),
   },
-  upload: true,
+  upload: {
+    // Some files are OTP-gated, so never let a shared cache keep a copy (Blob storage defaults to public, 1 year).
+    modifyResponseHeaders: ({ headers }) => {
+      headers.set('Cache-Control', 'private, no-store')
+      return headers
+    },
+  },
   fields: [
     { name: 'title', type: 'text', required: true },
     { name: 'description', type: 'textarea' },
