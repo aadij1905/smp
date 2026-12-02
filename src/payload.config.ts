@@ -31,6 +31,7 @@ export default buildConfig({
     meta: { titleSuffix: ' | Skill Matrix Partners Admin', icons: [{ url: '/logo.svg' }] },
     components: {
       graphics: { Logo: '/components/admin/Brand#Logo', Icon: '/components/admin/Brand#Icon' },
+      afterLogin: ['/components/admin/GoogleLogin#GoogleLogin'],
       beforeDashboard: ['/components/admin/Dashboard#Dashboard'],
     },
     importMap: {
@@ -57,7 +58,7 @@ export default buildConfig({
   // Without SMTP_HOST, Payload logs emails (incl. OTPs) to the console — fine for dev.
   email: process.env.SMTP_HOST
     ? nodemailerAdapter({
-        defaultFromAddress: process.env.SMTP_FROM || 'sales@amitozconsultants.com',
+        defaultFromAddress: process.env.SMTP_FROM || 'info@smp.net.in',
         defaultFromName: 'Skill Matrix Partners',
         transportOptions: {
           host: process.env.SMTP_HOST,

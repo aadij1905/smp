@@ -1,5 +1,5 @@
 # On the 1st and 16th of each month: asks the live site to fetch new EPFO/ESIC circulars (see README → Regulatory updates).
-# Needs two repository secrets: SITE_URL (e.g. https://skillmatrixpartners.com) and CRON_SECRET (same value as on Vercel).
+# Needs two repository secrets: SITE_URL (e.g. https://smp.net.in) and CRON_SECRET (same value as on Vercel).
 # The site does the fetching (from Vercel's Mumbai region), because government sites may refuse GitHub's US servers.
 name: Regulatory updates
 

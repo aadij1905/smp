@@ -91,7 +91,7 @@ async function run() {
   if (!(await payload.findGlobal({ slug: 'settings' })).address) await payload.updateGlobal({
     slug: 'settings',
     data: {
-      email: 'sales@amitozconsultants.com',
+      email: 'info@smp.net.in',
       phones: [{ number: '+91 92176 90608' }, { number: '+91 96509 86226' }],
       address: 'No. 9B, Sector 26, Dwarka, New Delhi 110077',
       branches: 'Gurugram',

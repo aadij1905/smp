@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
 
     return webpackConfig
   },
+  // Google-only admin: the "create first user" password form would be blocked anyway, so send it to Google sign-in.
+  redirects: async () =>
+    process.env.GOOGLE_CLIENT_ID
+      ? [{ source: '/admin/create-first-user', destination: '/api/users/google', permanent: false }]
+      : [],
   turbopack: {
     root: path.resolve(dirname),
   },
