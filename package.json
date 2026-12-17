@@ -20,6 +20,7 @@
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed.ts",
     "updates": "cross-env NODE_OPTIONS=--no-deprecation payload run src/jobs/regulatory-updates.ts",
     "seed:hero": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed-hero.ts",
+    "seed:pages": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed-pages.ts",
     "seed:insights": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed-insights.ts"
   },
   "dependencies": {

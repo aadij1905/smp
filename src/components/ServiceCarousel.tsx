@@ -2,18 +2,18 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { SERVICE_AREAS } from '@/lib/serviceAreas'
+import type { ServiceArea } from '@/lib/data'
 import { Icon } from './Icon'
 
-const N = SERVICE_AREAS.length
-// The cards are rendered three times so the row can loop: we keep the visitor in the middle copy and, whenever
-// scrolling settles in the first or last copy, jump by one copy's width to the identical card in the middle.
-const CARDS = [0, 1, 2].flatMap((copy) => SERVICE_AREAS.map((a, i) => ({ ...a, i, copy })))
-const START = N + Math.floor((N - 1) / 2) // a middle card of the middle copy
 
 // A native horizontal scroller, so trackpads, touch and scroll-snap all work and motion stays smooth.
 // The card nearest the centre is highlighted; the others scale down and lighten, as on the reference site.
-export function ServiceCarousel() {
+export function ServiceCarousel({ areas }: { areas: ServiceArea[] }) {
+  const N = areas.length
+  // The cards are rendered three times so the row can loop: we keep the visitor in the middle copy and, whenever
+  // scrolling settles in the first or last copy, jump by one copy's width to the identical card in the middle.
+  const CARDS = [0, 1, 2].flatMap((copy) => areas.map((a, i) => ({ ...a, i, copy })))
+  const START = N + Math.floor((N - 1) / 2) // a middle card of the middle copy
   const track = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(START) // index into CARDS
   const activeRef = useRef(START)
@@ -146,7 +146,7 @@ export function ServiceCarousel() {
       </div>
       <div className="svc-nav">
         <button type="button" aria-label="Previous service" onClick={user(() => goTo(active - 1))}>‹</button>
-        {SERVICE_AREAS.map((a, i) => (
+        {areas.map((a, i) => (
           <button key={a.id} type="button" className={`dot${i === current ? ' on' : ''}`} aria-label={a.title} onClick={user(() => goTo(closest(i)))} />
         ))}
         <button type="button" aria-label="Next service" onClick={user(() => goTo(active + 1))}>›</button>

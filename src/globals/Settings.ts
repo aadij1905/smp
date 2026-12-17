@@ -27,6 +27,13 @@ export const Settings: GlobalConfig = {
         { name: 'x', type: 'text', label: 'X / Twitter' },
       ],
     },
+    {
+      name: 'presence',
+      label: 'Presence across India',
+      type: 'array',
+      admin: { description: 'Regions and states shown on the Homepage and About page. Leave empty for the original list.' },
+      fields: [{ name: 'region', type: 'text', required: true }, { name: 'states', type: 'text' }],
+    },
     { name: 'whatsapp', type: 'text', admin: { description: 'Number with country code, digits only, e.g. 919217690608' } },
   ],
 }

@@ -68,6 +68,9 @@ export interface Config {
   blocks: {};
   collections: {
     services: Service;
+    'service-areas': ServiceArea;
+    faqs: Faq;
+    pages: Page;
     team: Team;
     testimonials: Testimonial;
     insights: Insight;
@@ -95,6 +98,9 @@ export interface Config {
   };
   collectionsSelect: {
     services: ServicesSelect<false> | ServicesSelect<true>;
+    'service-areas': ServiceAreasSelect<false> | ServiceAreasSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     team: TeamSelect<false> | TeamSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     insights: InsightsSelect<false> | InsightsSelect<true>;
@@ -119,10 +125,12 @@ export interface Config {
   globals: {
     settings: Setting;
     homepage: Homepage;
+    about: About;
   };
   globalsSelect: {
     settings: SettingsSelect<false> | SettingsSelect<true>;
     homepage: HomepageSelect<false> | HomepageSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
   };
   locale: null;
   widgets: {
@@ -216,6 +224,103 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "service-areas".
+ */
+export interface ServiceArea {
+  id: number;
+  title: string;
+  /**
+   * Link anchor, e.g. "labour-law". Changing it breaks old links.
+   */
+  slug: string;
+  /**
+   * Lower shows first
+   */
+  order?: number | null;
+  icon?: ('registration' | 'labour' | 'payroll' | 'legal' | 'posh' | 'industrial') | null;
+  /**
+   * Shown on the homepage carousel card
+   */
+  short?: string | null;
+  image?: (number | null) | Media;
+  intro?: string | null;
+  items?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Line shown under the bullets
+   */
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  answer: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Lower shows first
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * "privacy" or "terms"
+   */
+  slug: string;
+  /**
+   * e.g. Last updated: 3 November 2026
+   */
+  updated?: string | null;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -610,6 +715,18 @@ export interface PayloadLockedDocument {
         value: number | Service;
       } | null)
     | ({
+        relationTo: 'service-areas';
+        value: number | ServiceArea;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
         relationTo: 'team';
         value: number | Team;
       } | null)
@@ -715,6 +832,51 @@ export interface ServicesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "service-areas_select".
+ */
+export interface ServiceAreasSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  order?: T;
+  icon?: T;
+  short?: T;
+  image?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  updated?: T;
+  body?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1010,6 +1172,16 @@ export interface Setting {
     x?: string | null;
   };
   /**
+   * Regions and states shown on the Homepage and About page. Leave empty for the original list.
+   */
+  presence?:
+    | {
+        region: string;
+        states?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Number with country code, digits only, e.g. 919217690608
    */
   whatsapp?: string | null;
@@ -1017,6 +1189,8 @@ export interface Setting {
   createdAt?: string | null;
 }
 /**
+ * All text on the homepage. Empty fields fall back to the original wording.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage".
  */
@@ -1031,6 +1205,107 @@ export interface Homepage {
         id?: string | null;
       }[]
     | null;
+  headlineStart?: string | null;
+  headlineEmphasis?: string | null;
+  headlineEnd?: string | null;
+  lead?: string | null;
+  highlights?:
+    | {
+        icon?: ('registration' | 'labour' | 'payroll' | 'legal' | 'posh' | 'industrial') | null;
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  whyTitle?: string | null;
+  whyText?: string | null;
+  whyPoints?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  servicesTitle?: string | null;
+  servicesLead?: string | null;
+  challengesTitle?: string | null;
+  challengesLead?: string | null;
+  challenges?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  solutions?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  presenceTitle?: string | null;
+  presenceText?: string | null;
+  ctaTitle?: string | null;
+  ctaText?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * All text on the About Us page. Leadership comes from Partners & Team; the map list from Contact settings.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  heroTitle?: string | null;
+  introLead?: string | null;
+  introParagraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  whatWeDoTitle?: string | null;
+  whatWeDoParagraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  approachTitle?: string | null;
+  approach?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  mission?: string | null;
+  vision?: string | null;
+  networkTitle?: string | null;
+  networkParagraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  commitmentTitle?: string | null;
+  commitmentParagraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  commitmentGoal?: string | null;
+  technologyTitle?: string | null;
+  technologyParagraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  leadershipTitle?: string | null;
+  presenceTitle?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1059,6 +1334,13 @@ export interface SettingsSelect<T extends boolean = true> {
         facebook?: T;
         x?: T;
       };
+  presence?:
+    | T
+    | {
+        region?: T;
+        states?: T;
+        id?: T;
+      };
   whatsapp?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1075,6 +1357,105 @@ export interface HomepageSelect<T extends boolean = true> {
         image?: T;
         id?: T;
       };
+  headlineStart?: T;
+  headlineEmphasis?: T;
+  headlineEnd?: T;
+  lead?: T;
+  highlights?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  whyTitle?: T;
+  whyText?: T;
+  whyPoints?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  servicesTitle?: T;
+  servicesLead?: T;
+  challengesTitle?: T;
+  challengesLead?: T;
+  challenges?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  solutions?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  presenceTitle?: T;
+  presenceText?: T;
+  ctaTitle?: T;
+  ctaText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  heroTitle?: T;
+  introLead?: T;
+  introParagraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  whatWeDoTitle?: T;
+  whatWeDoParagraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  approachTitle?: T;
+  approach?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  mission?: T;
+  vision?: T;
+  networkTitle?: T;
+  networkParagraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  commitmentTitle?: T;
+  commitmentParagraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  commitmentGoal?: T;
+  technologyTitle?: T;
+  technologyParagraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  leadershipTitle?: T;
+  presenceTitle?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

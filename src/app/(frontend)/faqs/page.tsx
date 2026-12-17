@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import { payload } from '@/lib/data'
 
 export const metadata: Metadata = {
   title: 'FAQs',
   description: 'Answers to common questions about Skill Matrix Partners, our compliance services and how to work with us.',
 }
+
+export const revalidate = 60
 
 const FAQS: [string, React.ReactNode][] = [
   ['Which businesses do you work with?', 'Startups, small and medium-sized enterprises, established businesses, contractors, industrial establishments and other organisations that need support with statutory, labour law, HR or legal requirements.'],
@@ -18,7 +22,8 @@ const FAQS: [string, React.ReactNode][] = [
   ['How do you handle the information I share?', <>We use it only to provide the services you request and keep access limited to the people working on it. Details are in our <Link href="/privacy">Privacy Policy</Link>.</>],
 ]
 
-export default function Faqs() {
+export default async function Faqs() {
+  const docs = await (await payload()).find({ collection: 'faqs', limit: 100, sort: 'order' }).then((r) => r.docs)
   return (
     <>
       <section className="page-head">
@@ -29,12 +34,19 @@ export default function Faqs() {
       </section>
       <section className="section">
         <div className="wrap faq">
-          {FAQS.map(([q, a]) => (
-            <details key={q} className="entry">
-              <summary><strong>{q}</strong></summary>
-              <p>{a}</p>
-            </details>
-          ))}
+          {docs.length
+            ? docs.map((f) => (
+                <details key={f.id} className="entry">
+                  <summary><strong>{f.question}</strong></summary>
+                  <RichText data={f.answer} />
+                </details>
+              ))
+            : FAQS.map(([q, a]) => (
+                <details key={q} className="entry">
+                  <summary><strong>{q}</strong></summary>
+                  <p>{a}</p>
+                </details>
+              ))}
           <div className="cta-row"><Link href="/contact" className="btn">Ask us a question</Link></div>
         </div>
       </section>

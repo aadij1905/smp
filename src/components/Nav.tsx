@@ -3,10 +3,10 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
-import { NAV } from '@/lib/nav'
+import { NAV, type NavLink } from '@/lib/nav'
 import { Icon } from './Icon'
 
-export function Nav() {
+export function Nav({ serviceLinks = [] }: { serviceLinks?: NavLink[] }) {
   const [open, setOpen] = useState(false)
   const [sub, setSub] = useState<string | null>(null) // which dropdown is expanded in the mobile menu
   const path = usePathname()
@@ -16,7 +16,8 @@ export function Nav() {
         <span /><span /><span />
       </button>
       <nav onClick={() => { setOpen(false); (document.activeElement as HTMLElement | null)?.blur() }}>
-        {NAV.map(({ href, label, children, mega }) => {
+        {NAV.map(({ href, label, children: base, mega }) => {
+          const children = href === '/services' && base ? [...base, ...serviceLinks] : base
           const link = <Link key={href} href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</Link>
           if (!children) return link
           // Desktop: opens on hover or keyboard focus (CSS :focus-within). Mobile: the toggle button expands it.

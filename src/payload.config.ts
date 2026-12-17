@@ -19,6 +19,10 @@ import { RegulatoryUpdates } from './collections/RegulatoryUpdates'
 import { LibraryEntries } from './collections/LibraryEntries'
 import { Settings } from './globals/Settings'
 import { Homepage } from './globals/Homepage'
+import { About } from './globals/About'
+import { ServiceAreas } from './collections/ServiceAreas'
+import { Faqs } from './collections/Faqs'
+import { Pages } from './collections/Pages'
 import { cronUpdates } from './lib/regulatory/endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -38,8 +42,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Services, Team, Testimonials, Insights, LibraryEntries, RegulatoryUpdates, Downloads, Enquiries, Vendors, Engagements, Verifications, Media, Users],
-  globals: [Settings, Homepage],
+  collections: [Services, ServiceAreas, Faqs, Pages, Team, Testimonials, Insights, LibraryEntries, RegulatoryUpdates, Downloads, Enquiries, Vendors, Engagements, Verifications, Media, Users],
+  globals: [Settings, Homepage, About],
   endpoints: [cronUpdates],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

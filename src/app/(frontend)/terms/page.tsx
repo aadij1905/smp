@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getSettings } from '@/lib/data'
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import { getSettings, payload } from '@/lib/data'
 
 export const revalidate = 3600
 export const metadata: Metadata = {
@@ -9,6 +10,20 @@ export const metadata: Metadata = {
 }
 
 export default async function Terms() {
+  const page = await (await payload()).find({ collection: 'pages', where: { slug: { equals: 'terms' } }, limit: 1 }).then((r) => r.docs[0])
+  if (page) {
+    return (
+      <>
+        <section className="page-head"><div className="wrap"><h1>{page.title}</h1></div></section>
+        <section className="section">
+          <div className="wrap prose">
+            {page.updated && <p className="muted">{page.updated}</p>}
+            <RichText data={page.body} />
+          </div>
+        </section>
+      </>
+    )
+  }
   const s = await getSettings()
   return (
     <>

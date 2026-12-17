@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { PRESENCE, mediaUrl, payload } from '@/lib/data'
+import { getPresence, getServiceAreas, mediaUrl, payload } from '@/lib/data'
+import { HOME, withDefaults } from '@/lib/defaults'
 import { Icon, type IconName } from '@/components/Icon'
 import { IndiaMap } from '@/components/IndiaMap'
 import { ServiceCarousel } from '@/components/ServiceCarousel'
@@ -7,43 +8,17 @@ import { HeroSlides } from '@/components/HeroSlides'
 
 export const revalidate = 60
 
-const WHY = [
-  ['Pan-India reach', 'An expanding network of professionals serving businesses across multiple states.'],
-  ['Expert assistance', 'Experienced professionals for statutory, legal and HR requirements.'],
-  ['Simplified processes', 'Structured workflows that make compliance easier to manage.'],
-  ['Transparent approach', 'Clear communication, defined service requirements and regular updates.'],
-]
-
-const HIGHLIGHTS: [IconName, string, string][] = [
-  ['registration', 'Registrations and Licensing', 'Shops and Establishments, trade, labour and factory licences.'],
-  ['labour', 'Labour Law Compliance', 'EPF, ESI, contract labour, BOCW, audits and inspections.'],
-  ['payroll', 'HR and Payroll', 'Payroll processing, employee records and HR policies.'],
-  ['legal', 'Legal and POSH', 'Agreements, legal documentation and POSH compliance.'],
-]
-
-const CHALLENGES = [
-  'Central and state requirements that change over time',
-  'Multiple registrations across departments and government portals',
-  'Limited in-house expertise in labour law, HR and legal matters',
-  'Coordinating different service providers across locations',
-]
-
-const SOLUTIONS = [
-  'We identify the requirements that apply to your business',
-  'Document checklists, application support and progress tracking',
-  'Access to experienced compliance, HR and legal professionals',
-  'A single point of coordination through our network across India',
-]
-
 const DEFAULT_HERO = ['/images/hero.jpg', '/images/industrial.jpg', '/images/meeting.jpg', '/images/handshake.jpg']
 
 export default async function Home() {
   const p = await payload()
+  const [areas, PRESENCE] = await Promise.all([getServiceAreas(), getPresence()])
   const [insights, updates, home] = await Promise.all([
     p.find({ collection: 'insights', where: { _status: { equals: 'published' } }, limit: 3, depth: 1 }).then((r) => r.docs),
     p.find({ collection: 'regulatory-updates', where: { status: { equals: 'relevant' } }, sort: '-date', limit: 4 }).then((r) => r.docs),
     p.findGlobal({ slug: 'homepage', depth: 1 }),
   ])
+  const h = withDefaults(HOME, home)
   const heroImages = (home.heroImages ?? []).map((h) => mediaUrl(h.image)).filter((u): u is string => Boolean(u))
   if (!heroImages.length) heroImages.push(...DEFAULT_HERO)
 
@@ -52,11 +27,8 @@ export default async function Home() {
       <section className="hero">
         <HeroSlides images={heroImages} />
         <div className="wrap">
-          <h1>Simplifying Compliance. <em>Strengthening Businesses.</em> Connecting India.</h1>
-          <p className="lead">
-            Your partner for statutory compliance, legal support and business solutions. We help businesses manage registrations, labour
-            law, payroll and legal requirements across India.
-          </p>
+          <h1>{h.headlineStart} <em>{h.headlineEmphasis}</em> {h.headlineEnd}</h1>
+          <p className="lead">{h.lead}</p>
           <div className="cta-row">
             <Link href="/services" className="btn btn-accent">Explore Our Services</Link>
             <Link href="/contact" className="btn btn-light">Request a Consultation</Link>
@@ -66,11 +38,11 @@ export default async function Home() {
 
       <section className="hero-panel" aria-label="What we cover">
         <div className="wrap">
-          {HIGHLIGHTS.map(([icon, t, d]) => (
-            <div key={t}>
-              <span className="icon"><Icon name={icon} /></span>
-              <h3>{t}</h3>
-              <p>{d}</p>
+          {h.highlights.map((x) => (
+            <div key={x.title}>
+              <span className="icon"><Icon name={x.icon as IconName} /></span>
+              <h3>{x.title}</h3>
+              <p>{x.text}</p>
             </div>
           ))}
         </div>
@@ -82,13 +54,10 @@ export default async function Home() {
             <img src="/images/meeting.jpg" alt="A compliance team in a meeting" className="photo" loading="lazy" />
           </div>
           <div>
-            <h2>Why Skill Matrix Partners</h2>
-            <p>
-              From registrations and licensing to ongoing statutory compliance, payroll and legal documentation, we connect businesses with
-              the right expertise. You spend less time on paperwork and more time on the business.
-            </p>
+            <h2>{h.whyTitle}</h2>
+            <p>{h.whyText}</p>
             <ul className="why">
-              {WHY.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
+              {h.whyPoints.map((w) => <li key={w.title}><h3>{w.title}</h3><p>{w.text}</p></li>)}
             </ul>
             <div className="cta-row">
               <Link href="/about" className="btn">More about us</Link>
@@ -100,12 +69,10 @@ export default async function Home() {
       <section className="section alt">
         <div className="wrap">
           <div className="center">
-            <h2>End-to-end Compliance Services</h2>
-            <p className="lead">
-              Registrations, labour law, HR and payroll, legal documentation, POSH and industrial compliance for businesses of every size.
-            </p>
+            <h2>{h.servicesTitle}</h2>
+            <p className="lead">{h.servicesLead}</p>
           </div>
-          <ServiceCarousel />
+          <ServiceCarousel areas={areas} />
         </div>
       </section>
 
@@ -132,17 +99,17 @@ export default async function Home() {
       <section className={`section${updates.length ? ' alt' : ''}`}>
         <div className="wrap">
           <div className="center">
-            <h2>Compliance Challenges, Simplified</h2>
-            <p className="lead">Running a business involves far more than products and services. We look after the compliance work around it.</p>
+            <h2>{h.challengesTitle}</h2>
+            <p className="lead">{h.challengesLead}</p>
           </div>
           <div className="compare">
             <div>
               <h3>Common challenges</h3>
-              <ul>{CHALLENGES.map((c) => <li key={c}>{c}</li>)}</ul>
+              <ul>{h.challenges.map((c) => <li key={c.text}>{c.text}</li>)}</ul>
             </div>
             <div>
               <h3>How we help</h3>
-              <ul>{SOLUTIONS.map((c) => <li key={c}>{c}</li>)}</ul>
+              <ul>{h.solutions.map((c) => <li key={c.text}>{c.text}</li>)}</ul>
             </div>
           </div>
         </div>
@@ -151,8 +118,8 @@ export default async function Home() {
       <section className="section dark">
         <div className="wrap presence-wrap">
           <div>
-            <h2>Our Presence Across India</h2>
-            <p>Our associate network covers 20 states, and continues to grow.</p>
+            <h2>{h.presenceTitle}</h2>
+            <p>{h.presenceText}</p>
             <div className="presence">
               {PRESENCE.map(([region, states]) => <div key={region}><h3>{region}</h3><p>{states}</p></div>)}
             </div>
@@ -187,8 +154,8 @@ export default async function Home() {
       <section className="cta-band" style={{ '--bg': 'url(/images/handshake.jpg)' } as React.CSSProperties}>
         <div className="wrap cta-split">
           <div>
-            <h2>Get Started Today</h2>
-            <p>Tell us about your business and requirements. Our team will review them and suggest the next steps.</p>
+            <h2>{h.ctaTitle}</h2>
+            <p>{h.ctaText}</p>
           </div>
           <div className="cta-row">
             <Link href="/contact" className="btn btn-accent">Request a Service</Link>

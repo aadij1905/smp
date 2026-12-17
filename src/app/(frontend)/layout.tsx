@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import { getSettings, SERVICE_AREAS, SITE_URL } from '@/lib/data'
+import { getServiceAreas, getSettings, SITE_URL } from '@/lib/data'
 import { Nav } from '@/components/Nav'
 import { FOOTER_NAV } from '@/lib/nav'
 import './styles.css'
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const s = await getSettings()
+  const [s, areas] = await Promise.all([getSettings(), getServiceAreas()])
   const phones = s.phones?.map((p) => p.number) ?? []
   const social = Object.entries(s.social ?? {}).filter(([k, v]) => k !== 'id' && v) as [string, string][]
 
@@ -36,7 +36,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/" className="brand" aria-label="Skill Matrix Partners home">
               <img src="/logo-full.svg" alt="" width={228} height={52} />
             </Link>
-            <Nav />
+            <Nav serviceLinks={areas.map((a) => ({ href: `/services#${a.id}`, label: a.title }))} />
           </div>
         </header>
 
@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
             <div>
               <h4>Services</h4>
-              {SERVICE_AREAS.map((a) => <Link key={a.id} href={`/services#${a.id}`}>{a.title}</Link>)}
+              {areas.map((a) => <Link key={a.id} href={`/services#${a.id}`}>{a.title}</Link>)}
             </div>
             <div>
               <h4>Contact</h4>

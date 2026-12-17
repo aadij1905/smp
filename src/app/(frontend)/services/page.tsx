@@ -1,13 +1,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SERVICE_AREAS } from '@/lib/data'
+import { getServiceAreas } from '@/lib/data'
 
 export const metadata: Metadata = {
   title: 'Services',
   description: 'Statutory registration and licensing, labour law compliance, HR and payroll, legal documentation, POSH and environmental and industrial compliance across India.',
 }
 
-export default function Services() {
+export const revalidate = 60
+
+export default async function Services() {
+  const SERVICE_AREAS = await getServiceAreas()
   return (
     <>
       <section className="page-head" style={{ '--bg': 'url(/images/factory.jpg)' } as React.CSSProperties}>

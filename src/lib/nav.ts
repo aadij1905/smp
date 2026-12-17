@@ -1,6 +1,5 @@
 import type { IconName } from '@/components/Icon'
 import { LIBRARY, RESOURCES } from './library'
-import { SERVICE_AREAS } from './serviceAreas'
 
 export type NavLink = { href: string; label: string; icon?: IconName }
 // `mega` items open a full-width panel of icon tiles (e-Library, Resources); the rest open a plain list.
@@ -20,7 +19,7 @@ export const NAV: NavItem[] = [
   },
   {
     href: '/services', label: 'Services',
-    children: [{ href: '/services', label: 'All Services' }, ...SERVICE_AREAS.map((a) => ({ href: `/services#${a.id}`, label: a.title }))],
+    children: [{ href: '/services', label: 'All Services' }], // category links are appended by the layout
   },
   { href: '/e-library', label: 'e-Library', mega: 'Explore the e-Library', children: LIBRARY.map((l) => ({ href: `/e-library/${l.slug}`, label: l.title, icon: l.icon })) },
   { href: '/insights', label: 'Resources', mega: 'Explore Resources', children: RESOURCES.map((r) => ({ href: r.href, label: r.title, icon: r.icon })) },
