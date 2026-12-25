@@ -1,6 +1,7 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { cache } from 'react'
+import { PRESENCE_DEFAULT } from './defaults'
 
 export const payload = () => getPayload({ config })
 
@@ -26,13 +27,7 @@ export { SERVICE_AREAS }
 export const INSIGHTS_DISCLAIMER =
   'Disclaimer: Insights articles are intended for general educational purposes and should not be treated as legal advice. Applicable requirements may vary by state, industry, establishment and individual circumstances. Readers should verify current requirements and obtain professional advice where necessary.'
 
-export const PRESENCE: [string, string][] = [
-  ['North India', 'Punjab, Himachal Pradesh, Rajasthan, Delhi (NCT), Haryana, Uttar Pradesh'],
-  ['Northeast India', 'Assam, Manipur, Sikkim, Mizoram, Nagaland, Arunachal Pradesh, Tripura'],
-  ['West & Central India', 'Maharashtra, Chhattisgarh'],
-  ['South India', 'Tamil Nadu, Karnataka, Telangana'],
-  ['East India', 'Odisha, Jharkhand'],
-]
+export const PRESENCE: [string, string][] = PRESENCE_DEFAULT.map((p) => [p.region, p.states])
 
 export type ServiceArea = (typeof SERVICE_AREAS)[number]
 

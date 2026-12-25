@@ -72,7 +72,7 @@ export interface Config {
     faqs: Faq;
     pages: Page;
     team: Team;
-    testimonials: Testimonial;
+    clients: Client;
     insights: Insight;
     'library-entries': LibraryEntry;
     'regulatory-updates': RegulatoryUpdate;
@@ -102,7 +102,7 @@ export interface Config {
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     team: TeamSelect<false> | TeamSelect<true>;
-    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    clients: ClientsSelect<false> | ClientsSelect<true>;
     insights: InsightsSelect<false> | InsightsSelect<true>;
     'library-entries': LibraryEntriesSelect<false> | LibraryEntriesSelect<true>;
     'regulatory-updates': RegulatoryUpdatesSelect<false> | RegulatoryUpdatesSelect<true>;
@@ -343,14 +343,16 @@ export interface Team {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "testimonials".
+ * via the `definition` "clients".
  */
-export interface Testimonial {
+export interface Client {
   id: number;
   name: string;
-  designation?: string | null;
-  company?: string | null;
-  quote: string;
+  logo?: (number | null) | Media;
+  /**
+   * Optional, e.g. https://example.com
+   */
+  website?: string | null;
   permissionConfirmed?: boolean | null;
   /**
    * Lower shows first
@@ -731,8 +733,8 @@ export interface PayloadLockedDocument {
         value: number | Team;
       } | null)
     | ({
-        relationTo: 'testimonials';
-        value: number | Testimonial;
+        relationTo: 'clients';
+        value: number | Client;
       } | null)
     | ({
         relationTo: 'insights';
@@ -895,13 +897,12 @@ export interface TeamSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "testimonials_select".
+ * via the `definition` "clients_select".
  */
-export interface TestimonialsSelect<T extends boolean = true> {
+export interface ClientsSelect<T extends boolean = true> {
   name?: T;
-  designation?: T;
-  company?: T;
-  quote?: T;
+  logo?: T;
+  website?: T;
   permissionConfirmed?: T;
   order?: T;
   updatedAt?: T;

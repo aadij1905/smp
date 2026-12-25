@@ -36,7 +36,7 @@ export async function Dashboard({ payload, user }: { payload: Payload; user?: Ty
     ['🤝 Review vendors', `${A}/vendors`],
     ['＋ New insight / vlog', `${A}/insights/create`],
     ['＋ Team member', `${A}/team/create`],
-    ['＋ Testimonial', `${A}/testimonials/create`],
+    ['＋ Client', `${A}/clients/create`],
     ['⬆ Upload a download', `${A}/downloads/create`],
     ['⚙ Contact settings', '/admin/globals/settings'],
     ['↗ View website', '/'],

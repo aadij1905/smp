@@ -12,7 +12,7 @@ export const revalidate = 60
 
 const FAQS: [string, React.ReactNode][] = [
   ['Which businesses do you work with?', 'Startups, small and medium-sized enterprises, established businesses, contractors, industrial establishments and other organisations that need support with statutory, labour law, HR or legal requirements.'],
-  ['Which states do you cover?', <>Our associate network currently covers 20 states, listed on our <Link href="/about#presence">About page</Link>. If your location is not listed, contact us and we will tell you whether we can help.</>],
+  ['Which states do you cover?', <>Our associate network currently covers 28 states and 4 union territories, listed on our <Link href="/about#presence">About page</Link>. If your location is not listed, contact us and we will tell you whether we can help.</>],
   ['How do I get started?', <>Send us your requirement through the <Link href="/contact">contact page</Link>, with your business details, location and the service you need. Our team reviews it and gets back to you about the scope, documents, fees and expected timelines.</>],
   ['How long does a registration or licence take?', 'It depends on the service, the state, how ready your documents are and how long the department takes to process the application. We give you an estimate once we have reviewed your requirement.'],
   ['How are your fees decided?', 'Fees depend on the scope of work, the number of locations and whether the service is one-time or recurring. We share a quotation after understanding your requirement.'],

@@ -9,7 +9,7 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
-import { Services, Team, Testimonials, Insights } from './collections/content'
+import { Services, Team, Clients, Insights } from './collections/content'
 import { Downloads } from './collections/Downloads'
 import { Enquiries } from './collections/Enquiries'
 import { Vendors } from './collections/Vendors'
@@ -42,7 +42,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Services, ServiceAreas, Faqs, Pages, Team, Testimonials, Insights, LibraryEntries, RegulatoryUpdates, Downloads, Enquiries, Vendors, Engagements, Verifications, Media, Users],
+  collections: [Services, ServiceAreas, Faqs, Pages, Team, Clients, Insights, LibraryEntries, RegulatoryUpdates, Downloads, Enquiries, Vendors, Engagements, Verifications, Media, Users],
   globals: [Settings, Homepage, About],
   endpoints: [cronUpdates],
   editor: lexicalEditor(),

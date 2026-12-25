@@ -21,7 +21,7 @@ In dev, emails (including OTP codes) are printed to the terminal instead of bein
 |---|---|
 | Services | Practice areas and registrations. Draft/publish, ordering, rich-text body. |
 | Team | Name, designation, bio, photo, LinkedIn. Draft/publish. |
-| Testimonials | You can't publish until "Client has given permission" is ticked. |
+| Clients | Name, logo and website, shown on `/clients`. You can't publish until "Client has given permission" is ticked. |
 | Vlogs & Insights | Title, date, summary, thumbnail, content, optional YouTube link (embedded). |
 | e-Library | State-wise reference entries (minimum wages, Professional Tax, LWF, leave and working hours, holidays, compliance calendar). Each has a section, state, effective date, summary, details, official link and optional file. Draft/publish. |
 | Regulatory updates | EPFO and ESIC circulars found by `npm run updates`. "Relevant" ones show on the Insights page; change the status to hide or show one. Each links to its AI-written draft article. |
@@ -110,7 +110,7 @@ In development, Payload syncs the database schema automatically. If a change wou
 
 - `public/logo.svg` is a placeholder "SM" monogram. Replace it with the real Skill Matrix Partners logo (SVG or transparent PNG; update the paths if PNG).
 - The contact email is still sales@amitozconsultants.com. Change it in Contact settings once the new domain is ready.
-- Social links, team profiles, testimonials and insights: add them in the admin.
+- Social links, team profiles, clients and insights: add them in the admin.
 
 ### Sending OTPs and enquiry emails through Gmail
 

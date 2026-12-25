@@ -15,6 +15,7 @@ export const NAV: NavItem[] = [
       { href: '/about#leadership', label: 'Leadership and Management' },
       { href: '/about#network', label: 'Our Network' },
       { href: '/about#presence', label: 'Our Presence' },
+      { href: '/clients', label: 'Our Clients' },
     ],
   },
   {
@@ -28,6 +29,7 @@ export const NAV: NavItem[] = [
 // Header buttons already go to these, so they only appear in the footer.
 export const FOOTER_NAV: NavLink[] = [
   { href: '/about', label: 'About Us' },
+  { href: '/clients', label: 'Our Clients' },
   { href: '/services', label: 'Services' },
   { href: '/e-library', label: 'e-Library' },
   { href: '/insights', label: 'Articles and Insights' },

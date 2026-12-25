@@ -38,17 +38,17 @@ export const HOME = {
     'A single point of coordination through our network across India',
   ),
   presenceTitle: 'Our Presence Across India',
-  presenceText: 'Our associate network covers 20 states, and continues to grow.',
+  presenceText: 'Our associate network covers 28 states and 4 union territories, and continues to grow.',
   ctaTitle: 'Get Started Today',
   ctaText: 'Tell us about your business and requirements. Our team will review them and suggest the next steps.',
 }
 
 export const PRESENCE_DEFAULT = [
-  { region: 'North India', states: 'Punjab, Himachal Pradesh, Rajasthan, Delhi (NCT), Haryana, Uttar Pradesh' },
-  { region: 'Northeast India', states: 'Assam, Manipur, Sikkim, Mizoram, Nagaland, Arunachal Pradesh, Tripura' },
-  { region: 'West & Central India', states: 'Maharashtra, Chhattisgarh' },
-  { region: 'South India', states: 'Tamil Nadu, Karnataka, Telangana' },
-  { region: 'East India', states: 'Odisha, Jharkhand' },
+  { region: 'North India', states: 'Punjab, Himachal Pradesh, Rajasthan, Delhi (NCT), Haryana, Uttar Pradesh, Uttarakhand, Chandigarh' },
+  { region: 'Northeast India', states: 'Assam, Manipur, Sikkim, Mizoram, Nagaland, Arunachal Pradesh, Tripura, Meghalaya' },
+  { region: 'West & Central India', states: 'Maharashtra, Chhattisgarh, Madhya Pradesh, Gujarat, Goa, Dadra & Nagar Haveli and Daman & Diu' },
+  { region: 'South India', states: 'Tamil Nadu, Karnataka, Telangana, Andhra Pradesh, Kerala, Puducherry' },
+  { region: 'East India', states: 'Odisha, Jharkhand, Bihar, West Bengal' },
 ]
 
 export const ABOUT = {

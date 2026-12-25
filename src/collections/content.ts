@@ -70,16 +70,21 @@ export const Team: CollectionConfig = {
   ],
 }
 
-export const Testimonials: CollectionConfig = {
-  slug: 'testimonials',
+export const Clients: CollectionConfig = {
+  slug: 'clients',
   ...contentDefaults,
-  admin: { group: 'Website', useAsTitle: 'name', defaultColumns: ['name', 'company', '_status'] },
+  admin: { group: 'Website', useAsTitle: 'name', defaultColumns: ['name', 'website', '_status'] },
   defaultSort: 'order',
   fields: [
     { name: 'name', type: 'text', required: true },
-    { name: 'designation', type: 'text' },
-    { name: 'company', type: 'text' },
-    { name: 'quote', type: 'textarea', required: true },
+    { name: 'logo', type: 'upload', relationTo: 'media' },
+    {
+      name: 'website',
+      type: 'text',
+      admin: { description: 'Optional, e.g. https://example.com' },
+      validate: (value: string | null | undefined) =>
+        !value || /^https?:\/\//i.test(value) ? true : 'Start with https://',
+    },
     {
       name: 'permissionConfirmed',
       type: 'checkbox',
